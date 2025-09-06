@@ -1,0 +1,67 @@
+@model List<EmployeeCompare.Mvc5.Models.EmployeeDifference>
+
+@{
+    ViewBag.Title = "Employee Comparison";
+}
+
+<style>
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; font-weight: bold; }
+</style>
+
+<h2>Employee Comparison</h2>
+
+<h3>Table A</h3>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th></tr>
+    @if (ViewBag.EmployeeA != null)
+    {
+        foreach (var emp in (List<EmployeeCompare.Mvc5.Models.EmployeeA>)ViewBag.EmployeeA)
+        {
+            <tr>
+                <td>@emp.EmployeeId</td>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@emp.Department</td>
+            </tr>
+        }
+    }
+</table>
+
+<h3>Table B</h3>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th></tr>
+    @if (ViewBag.EmployeeB != null)
+    {
+        foreach (var emp in (List<EmployeeCompare.Mvc5.Models.EmployeeB>)ViewBag.EmployeeB)
+        {
+            <tr>
+                <td>@emp.EmployeeId</td>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@emp.Department</td>
+            </tr>
+        }
+    }
+</table>
+
+<h3>Differences</h3>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Email A</th><th>Email B</th><th>Dept A</th><th>Dept B</th><th>Status</th></tr>
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EmployeeId</td>
+                <td>@item.Name</td>
+                <td>@item.EmailA</td>
+                <td>@item.EmailB</td>
+                <td>@item.DepartmentA</td>
+                <td>@item.DepartmentB</td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    }
+</table>
